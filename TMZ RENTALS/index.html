@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TMZ RENTALS</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="description" content="Browse cars and tap to call for availability" />
+  <style>
+    /* --- Subtle premium effects --- */
+    .car-image { transition: transform 0.45s ease; }
+    .car-image:hover { transform: scale(1.05); }
+    .car-card { transition: box-shadow 0.35s ease, transform 0.3s ease; }
+    .car-card:hover { box-shadow: 0 0 24px rgba(212, 175, 55, 0.35); transform: translateY(-6px); }
+    .btn { transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease; }
+    .btn:active { transform: translateY(1px); }
+    .reveal { opacity: 0; transform: translateY(14px); will-change: opacity, transform; transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.revealed { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) { .car-image, .car-card, .btn, .reveal { transition: none !important; } }
+
+    /* ----- Enhanced hamburger menu ----- */
+    /* Base styling for the three bars inside the hamburger button */
+    #menuBtn {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+    }
+    #menuBtn span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: currentColor;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+      border-radius: 1px;
+    }
+    /* When the menu is open, morph the bars into an X */
+    #menuBtn.open span:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
+    }
+    #menuBtn.open span:nth-child(2) {
+      opacity: 0;
+    }
+    #menuBtn.open span:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    /* Slide‑over overlay transitions */
+    #menuOverlay {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    #menuOverlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    /* Drawer panel slides in from the right */
+    #menuOverlay .drawer {
+      transform: translateX(100%);
+      transition: transform 0.35s ease;
+    }
+    #menuOverlay.open .drawer {
+      transform: translateX(0);
+    }
+  </style>
+</head>
+<body class="bg-[#0b0b0b] text-white">
+  <!-- Header -->
+  <header id="siteHeader" class="sticky top-0 z-10 bg-black/80 backdrop-blur border-b border-[#d4af37]">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img src="images/logo.png" alt="TMZ RENTALS logo" class="h-10 w-auto" />
+        <h1 class="text-xl md:text-2xl font-bold tracking-wide text-[#d4af37]">TMZ RENTALS </h1>
+      </div>
+      <!-- Hamburger menu button -->
+      <button id="menuBtn" aria-label="Open menu" aria-expanded="false" class="ml-auto w-11 h-11 rounded-xl border border-[#d4af37]/60 text-[#d4af37] hover:bg-[#d4af371a] focus:outline-none focus:ring-2 focus:ring-[#d4af37]/70">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <!-- Promo bar removed per request -->
+  </header>
+
+  <!-- Hero -->
+  <section class="max-w-6xl mx-auto px-4 py-8">
+    <div class="rounded-2xl bg-gradient-to-r from-black via-[#111111] to-black border border-[#2a2a2a] p-6 md:p-10 reveal">
+      <h2 class="text-3xl md:text-4xl font-semibold text-[#d4af37]" id="heroTitle">Finest Luxury. Simple Booking.</h2>
+      <!-- Daily tagline -->
+      <p id="heroLineDaily" class="mt-2 text-gray-300">📆 Text or call for availability • Fast responses • New cars added regularly.</p>
+      <!-- Hourly tagline (kept all-gray per request) -->
+      <p id="heroLineHourly" class="mt-2 text-gray-300 hidden">🕐 Exotics for hourly rentals • Text or call to book.</p>
+    </div>
+  </section>
+
+  <!-- Cars Grid -->
+  <main class="max-w-6xl mx-auto px-4 pb-16">
+    <div id="grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- =================== Daily =================== -->
+      <article data-group="daily" class="car-card rounded-2xl border border-[#2a2a2a] bg-[#0f0f0f] overflow-hidden shadow-[0_0_0_1px_rgba(212,175,55,0.08)] reveal">
+        <div class="aspect-[16/9] w-full overflow-hidden bg-black">
+          <img src="images/rogue.png" alt="Nissan Rogue" class="car-image w-full h-full object-cover" />
+        </div>
+        <div class="p-4">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="text-lg font-semibold">Nissan Rogue</h3>
+            <span class="text-sm rounded-full px-2 py-1 border border-[#d4af37] text-[#d4af37]">$75/day</span>
+          </div>
+          <p class="mt-1 text-sm text-gray-300">Mid-size SUV • 5 seats • Great on gas</p>
+          <div class="mt-3 flex gap-2">
+            <a href="tel:+15612027364" class="btn flex-1 text-center rounded-xl border border-[#d4af37] text-[#d4af37] py-2 hover:bg-[#d4af37] hover:text-black">Call</a>
+            <a href="sms:+15612027364" class="btn flex-1 text-center rounded-xl border border-white/20 py-2 hover:bg-white/10">Text</a>
+          </div>
+        </div>
+      </article>
+
+      <article data-group="daily" class="car-card rounded-2xl border border-[#2a2a2a] bg-[#0f0f0f] overflow-hidden shadow-[0_0_0_1px_rgba(212,175,55,0.08)] reveal">
+        <div class="aspect-[16/9] w-full overflow-hidden bg-black">
+          <img src="images/rav4.png" alt="Toyota RAV4" class="car-image w-full h-full object-cover" />
+        </div>
+        <div class="p-4">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="text-lg font-semibold">Toyota RAV4</h3>
+            <span class="text-sm rounded-full px-2 py-1 border border-[#d4af37] text-[#d4af37]">$75/day</span>
+          </div>
+          <p class="mt-1 text-sm text-gray-300">Reliable • Spacious • Apple CarPlay</p>
+          <div class="mt-3 flex gap-2">
+            <a href="tel:+15612027364" class="btn flex-1 text-center rounded-xl border border-[#d4af37] text-[#d4af37] py-2 hover:bg-[#d4af37] hover:text-black">Call</a>
+            <a href="sms:+15612027364" class="btn flex-1 text-center rounded-xl border border-white/20 py-2 hover:bg-white/10">Text</a>
+          </div>
+        </div>
+      </article>
+
+      <article data-group="daily" class="car-card rounded-2xl border border-[#2a2a2a] bg-[#0f0f0f] overflow-hidden shadow-[0_0_0_1px_rgba(212,175,55,0.08)] reveal">
+        <div class="aspect-[16/9] w-full overflow-hidden bg-black">
+          <img src="images/crv.png" alt="Honda CR-V" class="car-image w-full h-full object-cover" />
+        </div>
+        <div class="p-4">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="text-lg font-semibold">Honda CR-V</h3>
+            <span class="text-sm rounded-full px-2 py-1 border border-[#d4af37] text-[#d4af37]">$75/day</span>
+          </div>
+          <p class="mt-1 text-sm text-gray-300">Comfortable • 5 seats • Large trunk</p>
+          <div class="mt-3 flex gap-2">
+            <a href="tel:+15612027364" class="btn flex-1 text-center rounded-xl border border-[#d4af37] text-[#d4af37] py-2 hover:bg-[#d4af37] hover:text-black">Call</a>
+            <a href="sms:+15612027364" class="btn flex-1 text-center rounded-xl border border-white/20 py-2 hover:bg-white/10">Text</a>
+          </div>
+        </div>
+      </article>
+
+      <article data-group="daily" class="car-card rounded-2xl border border-[#2a2a2a] bg-[#0f0f0f] overflow-hidden shadow-[0_0_0_1px_rgba(212,175,55,0.08)] reveal">
+        <div class="aspect-[16/9] w-full overflow-hidden bg-black">
+          <img src="images/modely.png" alt="Tesla Model Y" class="car-image w-full h-full object-cover" />
+        </div>
+        <div class="p-4">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="text-lg font-semibold">Tesla Model Y</h3>
+            <span class="text-sm rounded-full px-2 py-1 border border-[#d4af37] text-[#d4af37]">$100/day</span>
+          </div>
+          <p class="mt-1 text-sm text-gray-300">Long Range • Autopilot • No gas</p>
+          <div class="mt-3 flex gap-2">
+            <a href="tel:+15612027364" class="btn flex-1 text-center rounded-xl border border-[#d4af37] text-[#d4af37] py-2 hover:bg-[#d4af37] hover:text-black">Call</a>
+            <a href="sms:+15612027364" class="btn flex-1 text-center rounded-xl border border-white/20 py-2 hover:bg-white/10">Text</a>
+          </div>
+        </div>
+      </article>
+
+      <article data-group="daily" class="car-card rounded-2xl border border-[#2a2a2a] bg-[#0f0f0f] overflow-hidden shadow-[0_0_0_1px_rgba(212,175,55,0.08)] reveal">
+        <div class="aspect-[16/9] w-full overflow-hidden bg-black">
+          <img src="images/c8.png" alt="Corvette C8 2023" class="car-image w-full h-full object-cover" />
+        </div>
+        <div class="p-4">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="text-lg font-semibold">Corvette C8</h3>
+            <span class="text-sm rounded-full px-2 py-1 border border-[#d4af37] text-[#d4af37]">$250/day</span>
+          </div>
+          <p class="mt-1 text-sm text-gray-300">Luxury Sports Car • 2 seats • Premium experience</p>
+          <div class="mt-3 flex gap-2">
+            <a href="tel:+15612027364" class="btn flex-1 text-center rounded-xl border border-[#d4af37] text-[#d4af37] py-2 hover:bg-[#d4af37] hover:text-black">Call</a>
+            <a href="sms:+15612027364" class="btn flex-1 text-center rounded-xl border border-white/20 py-2 hover:bg-white/10">Text</a>
+          </div>
+        </div>
+      </article>
+
+      <article data-group="daily" class="car-card rounded-2xl border border-[#2a2a2a] bg-[#0f0f0f] overflow-hidden shadow-[0_0_0_1px_rgba(212,175,55,0.08)] reveal">
+        <div class="aspect-[16/9] w-full overflow-hidden bg-black">
+          <img src="images/pc.png" alt="Corvette C8 2023" class="car-image w-full h-full object-cover" />
+        </div>
+        <div class="p-4">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="text-lg font-semibold">Porsche Macan</h3>
+            <span class="text-sm rounded-full px-2 py-1 border border-[#d4af37] text-[#d4af37]">$125/day</span>
+          </div>
+          <p class="mt-1 text-sm text-gray-300">Mid-Luxury SUV • 5 seats • Premium comfort</p>
+          <div class="mt-3 flex gap-2">
+            <a href="tel:+15612027364" class="btn flex-1 text-center rounded-xl border border-[#d4af37] text-[#d4af37] py-2 hover:bg-[#d4af37] hover:text-black">Call</a>
+            <a href="sms:+15612027364" class="btn flex-1 text-center rounded-xl border border-white/20 py-2 hover:bg-white/10">Text</a>
+          </div>
+        </div>
+      </article>
+
+
+      <!-- =================== Hourly Exotics =================== -->
+
+      <article data-group="hourly" class="car-card rounded-2xl border border-[#2a2a2a] bg-[#0f0f0f] overflow-hidden shadow-[0_0_0_1px_rgba(212,175,55,0.08)] reveal">
+        <div class="aspect-[16/9] w-full overflow-hidden bg-black">
+          <img src="images/evospyderblue.jpg" alt="Lamborghini EVO Spyder" class="car-image w-full h-full object-cover" />
+        </div>
+        <div class="p-4">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="text-lg font-semibold">Lamborghini EVO Spyder</h3>
+            <span class="text-sm rounded-full px-2 py-1 border border-[#d4af37] text-[#d4af37]">$350/hr</span>
+          </div>
+          <p class="mt-1 text-sm text-gray-300">Hourly rental • 2-hour minimum</p>
+          <div class="mt-3 flex gap-2">
+            <a href="tel:+15612027364" class="btn flex-1 text-center rounded-xl border border-[#d4af37] text-[#d4af37] py-2 hover:bg-[#d4af37] hover:text-black">Call</a>
+            <a href="sms:+15612027364" class="btn flex-1 text-center rounded-xl border border-white/20 py-2 hover:bg-white/10">Text</a>
+          </div>
+        </div>
+      </article>
+            
+      <article data-group="hourly" class="car-card rounded-2xl border border-[#2a2a2a] bg-[#0f0f0f] overflow-hidden shadow-[0_0_0_1px_rgba(212,175,55,0.08)] reveal">
+        <div class="aspect-[16/9] w-full overflow-hidden bg-black">
+          <img src="images/huracanevospyderblack.jpg" alt="Lamborghini EVO Spyder" class="car-image w-full h-full object-cover" />
+        </div>
+        <div class="p-4">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="text-lg font-semibold">Lamborghini Huracan Evo Spyder</h3>
+            <span class="text-sm rounded-full px-2 py-1 border border-[#d4af37] text-[#d4af37]">$350/hr</span>
+          </div>
+          <p class="mt-1 text-sm text-gray-300">Hourly rental • 2-hour minimum</p>
+          <div class="mt-3 flex gap-2">
+            <a href="tel:+15612027364" class="btn flex-1 text-center rounded-xl border border-[#d4af37] text-[#d4af37] py-2 hover:bg-[#d4af37] hover:text-black">Call</a>
+            <a href="sms:+15612027364" class="btn flex-1 text-center rounded-xl border border-white/20 py-2 hover:bg-white/10">Text</a>
+          </div>
+        </div>
+      </article>
+
+      <article data-group="hourly" class="car-card rounded-2xl border border-[#2a2a2a] bg-[#0f0f0f] overflow-hidden shadow-[0_0_0_1px_rgba(212,175,55,0.08)] reveal">
+        <div class="aspect-[16/9] w-full overflow-hidden bg-black">
+          <img src="images/LamborghiniGallardo.jpg" alt="Lamborghini EVO Spyder" class="car-image w-full h-full object-cover" />
+        </div>
+        <div class="p-4">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="text-lg font-semibold">Lamborghini Gallardo</h3>
+            <span class="text-sm rounded-full px-2 py-1 border border-[#d4af37] text-[#d4af37]">$300/hr</span>
+          </div>
+          <p class="mt-1 text-sm text-gray-300">Hourly rental • 2-hour minimum</p>
+          <div class="mt-3 flex gap-2">
+            <a href="tel:+15612027364" class="btn flex-1 text-center rounded-xl border border-[#d4af37] text-[#d4af37] py-2 hover:bg-[#d4af37] hover:text-black">Call</a>
+            <a href="sms:+15612027364" class="btn flex-1 text-center rounded-xl border border-white/20 py-2 hover:bg-white/10">Text</a>
+          </div>
+        </div>
+      </article>
+
+      <article data-group="hourly" class="car-card rounded-2xl border border-[#2a2a2a] bg-[#0f0f0f] overflow-hidden shadow-[0_0_0_1px_rgba(212,175,55,0.08)] reveal">
+        <div class="aspect-[16/9] w-full overflow-hidden bg-black">
+          <img src="images/huracanspyder.jpeg" alt="Lamborghini EVO Spyder" class="car-image w-full h-full object-cover" />
+        </div>
+        <div class="p-4">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="text-lg font-semibold">Lamborghini Huracan Evo Spyder</h3>
+            <span class="text-sm rounded-full px-2 py-1 border border-[#d4af37] text-[#d4af37]">$350/hr</span>
+          </div>
+          <p class="mt-1 text-sm text-gray-300">Hourly rental • 2-hour minimum</p>
+          <div class="mt-3 flex gap-2">
+            <a href="tel:+15612027364" class="btn flex-1 text-center rounded-xl border border-[#d4af37] text-[#d4af37] py-2 hover:bg-[#d4af37] hover:text-black">Call</a>
+            <a href="sms:+15612027364" class="btn flex-1 text-center rounded-xl border border-white/20 py-2 hover:bg-white/10">Text</a>
+          </div>
+        </div>
+      </article>
+
+      <article data-group="hourly" class="car-card rounded-2xl border border-[#2a2a2a] bg-[#0f0f0f] overflow-hidden shadow-[0_0_0_1px_rgba(212,175,55,0.08)] reveal">
+        <div class="aspect-[16/9] w-full overflow-hidden bg-black">
+          <img src="images/720s.jpeg" alt="McLaren 720s" class="car-image w-full h-full object-cover" />
+        </div>
+        <div class="p-4">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="text-lg font-semibold">McLaren 720S</h3>
+            <span class="text-sm rounded-full px-2 py-1 border border-[#d4af37] text-[#d4af37]">$400/hr</span>
+          </div>
+          <p class="mt-1 text-sm text-gray-300">Hourly rental • 2-hour minimum</p>
+          <div class="mt-3 flex gap-2">
+            <a href="tel:+15612027364" class="btn flex-1 text-center rounded-xl border border-[#d4af37] text-[#d4af37] py-2 hover:bg-[#d4af37] hover:text-black">Call</a>
+            <a href="sms:+15612027364" class="btn flex-1 text-center rounded-xl border border-white/20 py-2 hover:bg-white/10">Text</a>
+          </div>
+        </div>
+      </article>
+
+      <article data-group="hourly" class="car-card rounded-2xl border border-[#2a2a2a] bg-[#0f0f0f] overflow-hidden shadow-[0_0_0_1px_rgba(212,175,55,0.08)] reveal">
+        <div class="aspect-[16/9] w-full overflow-hidden bg-black">
+          <img src="images/570s.jpg" alt="Lamborghini EVO Spyder" class="car-image w-full h-full object-cover" />
+        </div>
+        <div class="p-4">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="text-lg font-semibold">McLaren 570s</h3>
+            <span class="text-sm rounded-full px-2 py-1 border border-[#d4af37] text-[#d4af37]">$350/hr</span>
+          </div>
+          <p class="mt-1 text-sm text-gray-300">Hourly rental • 2-hour minimum</p>
+          <div class="mt-3 flex gap-2">
+            <a href="tel:+15612027364" class="btn flex-1 text-center rounded-xl border border-[#d4af37] text-[#d4af37] py-2 hover:bg-[#d4af37] hover:text-black">Call</a>
+            <a href="sms:+15612027364" class="btn flex-1 text-center rounded-xl border border-white/20 py-2 hover:bg-white/10">Text</a>
+          </div>
+        </div>
+      </article>
+
+
+      <article data-group="hourly" class="car-card rounded-2xl border border-[#2a2a2a] bg-[#0f0f0f] overflow-hidden shadow-[0_0_0_1px_rgba(212,175,55,0.08)] reveal">
+        <div class="aspect-[16/9] w-full overflow-hidden bg-black">
+          <img src="images/urus1.jpg" alt="Lamborghini EVO Spyder" class="car-image w-full h-full object-cover" />
+        </div>
+        <div class="p-4">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="text-lg font-semibold">Lamborghini Urus</h3>
+            <span class="text-sm rounded-full px-2 py-1 border border-[#d4af37] text-[#d4af37]">$300/hr</span>
+          </div>
+          <p class="mt-1 text-sm text-gray-300">Hourly rental • 2-hour minimum</p>
+          <div class="mt-3 flex gap-2">
+            <a href="tel:+15612027364" class="btn flex-1 text-center rounded-xl border border-[#d4af37] text-[#d4af37] py-2 hover:bg-[#d4af37] hover:text-black">Call</a>
+            <a href="sms:+15612027364" class="btn flex-1 text-center rounded-xl border border-white/20 py-2 hover:bg-white/10">Text</a>
+          </div>
+        </div>
+      </article>
+
+      <article data-group="hourly" class="car-card rounded-2xl border border-[#2a2a2a] bg-[#0f0f0f] overflow-hidden shadow-[0_0_0_1px_rgba(212,175,55,0.08)] reveal">
+        <div class="aspect-[16/9] w-full overflow-hidden bg-black">
+          <img src="images/urus2.jpg" alt="Lamborghini EVO Spyder" class="car-image w-full h-full object-cover" />
+        </div>
+        <div class="p-4">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="text-lg font-semibold">Lamborghini Urus</h3>
+            <span class="text-sm rounded-full px-2 py-1 border border-[#d4af37] text-[#d4af37]">$300/hr</span>
+          </div>
+          <p class="mt-1 text-sm text-gray-300">Hourly rental • 2-hour minimum</p>
+          <div class="mt-3 flex gap-2">
+            <a href="tel:+15612027364" class="btn flex-1 text-center rounded-xl border border-[#d4af37] text-[#d4af37] py-2 hover:bg-[#d4af37] hover:text-black">Call</a>
+            <a href="sms:+15612027364" class="btn flex-1 text-center rounded-xl border border-white/20 py-2 hover:bg-white/10">Text</a>
+          </div>
+        </div>
+      </article>
+
+      <article data-group="hourly" class="car-card rounded-2xl border border-[#2a2a2a] bg-[#0f0f0f] overflow-hidden shadow-[0_0_0_1px_rgba(212,175,55,0.08)] reveal">
+        <div class="aspect-[16/9] w-full overflow-hidden bg-black">
+          <img src="images/urus3.jpg" alt="Lamborghini EVO Spyder" class="car-image w-full h-full object-cover" />
+        </div>
+        <div class="p-4">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="text-lg font-semibold">Lamborghini Urus</h3>
+            <span class="text-sm rounded-full px-2 py-1 border border-[#d4af37] text-[#d4af37]">$300/hr</span>
+          </div>
+          <p class="mt-1 text-sm text-gray-300">Hourly rental • 2-hour minimum</p>
+          <div class="mt-3 flex gap-2">
+            <a href="tel:+15612027364" class="btn flex-1 text-center rounded-xl border border-[#d4af37] text-[#d4af37] py-2 hover:bg-[#d4af37] hover:text-black">Call</a>
+            <a href="sms:+15612027364" class="btn flex-1 text-center rounded-xl border border-white/20 py-2 hover:bg-white/10">Text</a>
+          </div>
+        </div>
+      </article>
+
+
+      <article data-group="hourly" class="car-card rounded-2xl border border-[#2a2a2a] bg-[#0f0f0f] overflow-hidden shadow-[0_0_0_1px_rgba(212,175,55,0.08)] reveal">
+        <div class="aspect-[16/9] w-full overflow-hidden bg-black">
+          <img src="images/rr.jpg" alt="Lamborghini EVO Spyder" class="car-image w-full h-full object-cover" />
+        </div>
+        <div class="p-4">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="text-lg font-semibold">Rolls Royce Cullinan</h3>
+            <span class="text-sm rounded-full px-2 py-1 border border-[#d4af37] text-[#d4af37]">$350/hr</span>
+          </div>
+          <p class="mt-1 text-sm text-gray-300">Hourly rental • 2-hour minimum</p>
+          <div class="mt-3 flex gap-2">
+            <a href="tel:+15612027364" class="btn flex-1 text-center rounded-xl border border-[#d4af37] text-[#d4af37] py-2 hover:bg-[#d4af37] hover:text-black">Call</a>
+            <a href="sms:+15612027364" class="btn flex-1 text-center rounded-xl border border-white/20 py-2 hover:bg-white/10">Text</a>
+          </div>
+        </div>
+      </article>
+
+      <article data-group="hourly" class="car-card rounded-2xl border border-[#2a2a2a] bg-[#0f0f0f] overflow-hidden shadow-[0_0_0_1px_rgba(212,175,55,0.08)] reveal">
+        <div class="aspect-[16/9] w-full overflow-hidden bg-black">
+          <img src="images/g63.jpg" alt="Lamborghini EVO Spyder" class="car-image w-full h-full object-cover" />
+        </div>
+        <div class="p-4">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="text-lg font-semibold">Mercedes-AMG G63</h3>
+            <span class="text-sm rounded-full px-2 py-1 border border-[#d4af37] text-[#d4af37]">$300/hr</span>
+          </div>
+          <p class="mt-1 text-sm text-gray-300">Hourly rental • 2-hour minimum</p>
+          <div class="mt-3 flex gap-2">
+            <a href="tel:+15612027364" class="btn flex-1 text-center rounded-xl border border-[#d4af37] text-[#d4af37] py-2 hover:bg-[#d4af37] hover:text-black">Call</a>
+            <a href="sms:+15612027364" class="btn flex-1 text-center rounded-xl border border-white/20 py-2 hover:bg-white/10">Text</a>
+          </div>
+        </div>
+      </article>
+
+
+
+
+
+
+    </div>
+
+    <!-- Notes / Policies -->
+    <div class="mt-10 text-sm text-gray-300 reveal">
+      <h4 class="font-semibold mb-2 text-[#d4af37]">Rental Info</h4>
+      <!-- Daily info -->
+      <ul id="infoDaily" class="list-disc ml-5 space-y-1">
+         <li>Delivery available; fees may apply.</li>
+        <li>Security deposit: $500 and up (refundable).</li>
+        <li>Discounts available for weekly and monthly rentals</li>
+        <li>Valid driver’s license & full coverage insurance required. 21+.</li>
+      </ul>
+      <!-- Hourly info (all gray text, per request) -->
+      <ul id="infoHourly" class="list-disc ml-5 space-y-1 hidden">
+        <li>$300/hr • 2-hour minimum.</li>
+        <li>Send address, date, and time when reserving.</li>
+        <li>$250 deposit to reserve, goes toward final payment.</li>
+      </ul>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[#2a2a2a] py-8 text-center text-sm text-gray-300 px-4 reveal">
+    <div class="max-w-6xl mx-auto">
+      <p>© 2025 <span class="text-[#d4af37] font-semibold">TMZ RENTALS</span> • Palm Beach / Broward / Miami</p>
+    </div>
+  </footer>
+
+  <!-- Slide‑over Menu (Daily / Hourly) -->
+  <div id="menuOverlay" class="fixed inset-0 z-50 opacity-0 pointer-events-none" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+    <div id="menuBackdrop" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+    <aside class="drawer absolute right-0 top-0 h-full w-[90%] max-w-sm bg-[#0f0f0f] border-l border-[#2a2a2a] shadow-[0_0_0_1px_rgba(212,175,55,0.08)]">
+      <div class="flex items-center justify-between p-4 border-b border-[#2a2a2a]">
+        <h3 id="menuTitle" class="text-lg font-semibold text-[#d4af37]">Menu</h3>
+        <button id="menuClose" aria-label="Close menu" class="p-2 rounded-lg border border-white/10 hover:bg-white/5">✕</button>
+      </div>
+      <nav class="p-4 space-y-2 text-base text-gray-200">
+        <!-- Added emojis to clearly denote Daily and Hourly views -->
+        <button data-view="daily" class="w-full text-left px-4 py-3 rounded-lg hover:bg-white/5 border border-transparent hover:border-white/10">📆 Daily</button>
+        <button data-view="hourly" class="w-full text-left px-4 py-3 rounded-lg hover:bg-white/5 border border-transparent hover:border-white/10">🕐 Hourly</button>
+      </nav>
+    </aside>
+  </div>
+
+  <script>
+    // Reveal on scroll
+    (function() {
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const els = document.querySelectorAll('.reveal');
+      if (prefersReduced) { els.forEach(el => el.classList.add('revealed')); return; }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('revealed'); io.unobserve(entry.target); } });
+      }, { threshold: 0.12 });
+      els.forEach(el => io.observe(el));
+    })();
+
+    // ---- Safe URL hash update (avoids SecurityError in about:srcdoc) ----
+    const CAN_USE_HISTORY = (() => {
+      try {
+        return !!history && typeof history.replaceState === 'function' && !location.href.startsWith('about:');
+      } catch (e) { return false; }
+    })();
+    function safeUpdateHash(tag) {
+      try {
+        if (CAN_USE_HISTORY) {
+          history.replaceState(null, '', '#' + tag);
+        } else if ('hash' in location) {
+          location.hash = tag; // may be ignored in sandbox
+        }
+      } catch (e) { /* no-op in sandbox */ }
+    }
+
+    // Slide-over menu + view switching
+    (function(){
+      const overlay = document.getElementById('menuOverlay');
+      const openBtn = document.getElementById('menuBtn');
+      const closeBtn = document.getElementById('menuClose');
+      const backdrop = document.getElementById('menuBackdrop');
+      const viewButtons = document.querySelectorAll('[data-view]');
+      const badge = document.getElementById('viewBadge');
+      const header = document.getElementById('siteHeader');
+      const heroLineDaily = document.getElementById('heroLineDaily');
+      const heroLineHourly = document.getElementById('heroLineHourly');
+      const infoDaily = document.getElementById('infoDaily');
+      const infoHourly = document.getElementById('infoHourly');
+
+      function openMenu(){
+        // Show overlay and animate menu
+        overlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        openBtn.setAttribute('aria-expanded', 'true');
+        openBtn.classList.add('open');
+      }
+      function closeMenu(){
+        // Hide overlay and reset animations
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+        openBtn.setAttribute('aria-expanded', 'false');
+        openBtn.classList.remove('open');
+      }
+      function toggleMenu(){
+        if (overlay.classList.contains('open')) {
+          closeMenu();
+        } else {
+          openMenu();
+        }
+      }
+      openBtn && openBtn.addEventListener('click', toggleMenu);
+      closeBtn && closeBtn.addEventListener('click', closeMenu);
+      backdrop && backdrop.addEventListener('click', closeMenu);
+      document.addEventListener('keydown', (e)=>{ if(e.key==='Escape'){ closeMenu(); }});
+
+      function setView(view){
+        const cards = document.querySelectorAll('[data-group]');
+        cards.forEach(card => { card.style.display = (card.getAttribute('data-group') === view) ? '' : 'none'; });
+        safeUpdateHash(view);
+        if (badge) { badge.textContent = view === 'hourly' ? 'Hourly' : 'Daily'; }
+        // Toggle hero/rental info lines
+        const hourlyMode = view === 'hourly';
+        header.classList.toggle('border-[#d4af37]', !hourlyMode);
+        header.classList.toggle('border-[#7a3cff]', hourlyMode);
+        heroLineDaily.classList.toggle('hidden', hourlyMode);
+        heroLineHourly.classList.toggle('hidden', !hourlyMode);
+        infoDaily.classList.toggle('hidden', hourlyMode);
+        infoHourly.classList.toggle('hidden', !hourlyMode);
+        closeMenu();
+      }
+
+      viewButtons.forEach(btn=> btn.addEventListener('click', ()=> setView(btn.dataset.view)));
+
+      // Initialize from hash (#daily or #hourly); default to daily
+      (function initFromHash(){
+        const h = (location.hash || '').replace('#','');
+        if (h === 'hourly') { setView('hourly'); }
+        else { setView('daily'); }
+      })();
+
+      // ------------- Simple Runtime Checks (console) -------------
+      (function runChecks(){
+        const results = [];
+        const $$ = (sel)=>Array.from(document.querySelectorAll(sel));
+        function assert(cond, msg){ results.push({ ok: !!cond, msg }); }
+        try { assert(document.getElementById('menuBtn'), 'menuBtn exists'); } catch(e){ results.push({ok:false,msg:'menuBtn missing'}); }
+        try { assert($$('[data-group="daily"]').length>=1, 'Daily cards present'); } catch(e){ results.push({ok:false,msg:'Daily cards missing'}); }
+        try { assert($$('[data-group="hourly"]').length>=1, 'Hourly cards present'); } catch(e){ results.push({ok:false,msg:'Hourly cards missing'}); }
+        const failed = results.filter(r=>!r.ok);
+        if (failed.length){ console.warn('[TMZ CHECKS] Some checks failed:', failed); }
+        else { console.log('[TMZ CHECKS] All UI checks passed'); }
+      })();
+    })();
+  </script>
+</body>
+</html>
